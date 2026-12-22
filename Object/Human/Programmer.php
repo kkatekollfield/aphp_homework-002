@@ -7,6 +7,15 @@ use Object\Human\Interfaces\ApplicationCreatorInterface;
 
 class Programmer extends Employee implements WebinarSpeakerInterface, ApplicationCreatorInterface
 {
+    private $language = '';
+
+    public function __construct(string $name, string $surname, string $position, int $salary, string $language)
+    {
+        parent::__construct($name, $surname, $position, $salary);
+        $this->language = $language;
+    }
+
+
     /**
      * @return string
      */
@@ -14,7 +23,8 @@ class Programmer extends Employee implements WebinarSpeakerInterface, Applicatio
     {
         return $this->getName() . ' ' . $this->getSurname() . ', позиция: ' . $this->getPosition() .
             ', зарплата: ' . $this->getSalary() . ' попугаев, ' . $this->speakWebinar() . ', ' .
-            $this->createApplication();
+            $this->createApplication() . ', ' .
+            $this->writeCode();
     }
 
     /**
@@ -31,5 +41,13 @@ class Programmer extends Employee implements WebinarSpeakerInterface, Applicatio
     public function createApplication(): string
     {
         return 'разрабатывает приложение';
+    }
+
+    /**
+     * @return string
+     */
+    public function writeCode(): string
+    {
+        return "пишет код на {$this->language}";
     }
 }

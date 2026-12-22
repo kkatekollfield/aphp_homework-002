@@ -6,6 +6,14 @@ use Object\Human\Interfaces\ApplicationCreatorInterface;
 
 class Tester extends Employee implements ApplicationCreatorInterface
 {
+    private $testType = '';
+
+    public function __construct(string $name, string $surname, string $position, int $salary, string $testType)
+    {
+        parent::__construct($name, $surname, $position, $salary);
+        $this->testType = $testType;
+    }
+
     /**
      * @return string
      */
@@ -13,7 +21,8 @@ class Tester extends Employee implements ApplicationCreatorInterface
     {
         return $this->getName() . ' ' . $this->getSurname() . ', позиция: ' . $this->getPosition() .
             ', зарплата: ' . $this->getSalary() . ' попугаев, ' .
-            $this->createApplication();
+            $this->createApplication() . ', ' .
+            $this->runTests();
     }
 
     /**
@@ -21,6 +30,14 @@ class Tester extends Employee implements ApplicationCreatorInterface
      */
     public function createApplication(): string
     {
-        return 'тестирует приложение';
+        return 'участвует в разработке приложения (тестирование)';
+    }
+
+    /**
+     * @return string
+     */
+    public function runTests(): string
+    {
+        return "проводит {$this->testType} тестирование";
     }
 }
